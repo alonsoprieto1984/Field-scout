@@ -2982,7 +2982,11 @@ if (error) {
   return;
 
 }
+const startDate = new Date(week + 'T00:00:00Z');
 
+startDate.setUTCDate(startDate.getUTCDate() - 6);
+
+const weekStart = startDate.toISOString().slice(0, 10);
 alert('Contract saved successfully.');
   };
   function editHarvestForm(cloudId) {
