@@ -3095,6 +3095,33 @@ if (loadsError) {
 `;
 alert('Contract saved successfully.');
   };
+  document.getElementById('viewContractSummaryBtn').onclick = function() {
+
+  const from = document.getElementById('contractSummaryFrom').value;
+
+  const to = document.getElementById('contractSummaryTo').value;
+
+  if (!from || !to) {
+
+    alert('Please select both dates.');
+
+    return;
+
+  }
+
+  if (from > to) {
+
+    alert('From date cannot be after To date.');
+
+    return;
+
+  }
+
+  document.getElementById('contractSummaryResults').textContent =
+
+    'Date range selected: ' + from + ' to ' + to;
+
+};
   document.getElementById('contractWeekEnding').onchange = async function() {
 
   const week = this.value;
