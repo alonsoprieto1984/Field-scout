@@ -3062,6 +3062,39 @@ if (loadsError) {
 `;
 alert('Contract saved successfully.');
   };
+  document.getElementById('contractWeekEnding').onchange = async function() {
+
+  const week = this.value;
+
+  if (!week) return;
+
+  const { data, error } = await supabaseClient
+
+    .from('weekly_contracts')
+
+    .select('arugula_lbs,spinach_lbs,cress_lbs')
+
+    .eq('week_ending', week)
+
+    .maybeSingle();
+
+  if (error) {
+
+    alert('Could not load contract: ' + error.message);
+
+    return;
+
+  }
+
+  document.getElementById('contractArugula').value = data?.arugula_lbs ?? '';
+
+  document.getElementById('contractSpinach').value = data?.spinach_lbs ?? '';
+
+  document.getElementById('contractCress').value = data?.cress_lbs ?? '';
+
+  document.getElementById('weeklyContractSummary').innerHTML = '';
+
+};
   function editHarvestForm(cloudId) {
 
   if (window.fieldScoutRole !== 'admin') return;
