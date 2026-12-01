@@ -3147,6 +3147,25 @@ if (loadsError) {
   }
 
 });
+    if (!data) {
+
+  document.getElementById('weeklyContractSummary').innerHTML = `
+
+    <div class="card">
+
+      <h3>No Contract Recorded</h3>
+
+      <p>No TLC contract has been saved for this week.</p>
+
+      <p>Enter the contract amounts and press Save Contract.</p>
+
+    </div>
+
+  `;
+
+  return;
+
+}
   const arugula = Number(data?.arugula_lbs ?? 0);
 
 const spinach = Number(data?.spinach_lbs ?? 0);
