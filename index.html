@@ -3050,7 +3050,13 @@ if (loadsError) {
     <p>Spinach: ${purchased.spinach.toLocaleString()} lb</p>
 
     <p>Cress: ${purchased.cress.toLocaleString()} lb</p>
+<h3>Difference vs. Contract</h3>
 
+<p>Arúgula: ${(purchased.arugula - arugula).toLocaleString()} lb</p>
+
+<p>Spinach: ${(purchased.spinach - spinach).toLocaleString()} lb</p>
+
+<p>Cress: ${(purchased.cress - cress).toLocaleString()} lb</p>
   </div>
 
 `;
