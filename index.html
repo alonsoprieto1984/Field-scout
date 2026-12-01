@@ -3037,6 +3037,23 @@ if (loadsError) {
   }
 
 });
+    document.getElementById('weeklyContractSummary').innerHTML = `
+
+  <div class="card">
+
+    <h3>Actual Purchased – TLC</h3>
+
+    <p>Week: ${weekStart} to ${week}</p>
+
+    <p>Arúgula: ${purchased.arugula.toLocaleString()} lb</p>
+
+    <p>Spinach: ${purchased.spinach.toLocaleString()} lb</p>
+
+    <p>Cress: ${purchased.cress.toLocaleString()} lb</p>
+
+  </div>
+
+`;
 alert('Contract saved successfully.');
   };
   function editHarvestForm(cloudId) {
