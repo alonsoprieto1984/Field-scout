@@ -3006,6 +3006,37 @@ if (loadsError) {
   return;
 
 }
+    const purchased = {
+
+  arugula: 0,
+
+  spinach: 0,
+
+  cress: 0
+
+};
+
+(weeklyLoads || []).forEach(load => {
+
+  const product = String(load.commodity || '').trim().toLowerCase();
+
+  const lbs = Number(load.pounds) || 0;
+
+  if (['arúgula', 'arugula'].includes(product)) {
+
+    purchased.arugula += lbs;
+
+  } else if (['spinach', 'espinaca'].includes(product)) {
+
+    purchased.spinach += lbs;
+
+  } else if (['cress', 'salad cress'].includes(product)) {
+
+    purchased.cress += lbs;
+
+  }
+
+});
 alert('Contract saved successfully.');
   };
   function editHarvestForm(cloudId) {
