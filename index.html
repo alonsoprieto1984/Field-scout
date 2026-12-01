@@ -3067,7 +3067,15 @@ alert('Contract saved successfully.');
   const week = this.value;
 
   if (!week) return;
+if (new Date(week + 'T12:00:00').getDay() !== 6) {
 
+  document.getElementById('weeklyContractSummary').innerHTML = '';
+
+  alert('Week Ending must be a Saturday.');
+
+  return;
+
+}
   const { data, error } = await supabaseClient
 
     .from('weekly_contracts')
