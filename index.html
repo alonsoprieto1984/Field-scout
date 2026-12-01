@@ -2987,6 +2987,25 @@ const startDate = new Date(week + 'T00:00:00Z');
 startDate.setUTCDate(startDate.getUTCDate() - 6);
 
 const weekStart = startDate.toISOString().slice(0, 10);
+    const { data: weeklyLoads, error: loadsError } = await supabaseClient
+
+  .from('loads')
+
+  .select('commodity,pounds')
+
+  .eq('planting_source', 'TLC')
+
+  .gte('harvest_date', weekStart)
+
+  .lte('harvest_date', week);
+
+if (loadsError) {
+
+  alert('Could not load weekly purchases: ' + loadsError.message);
+
+  return;
+
+}
 alert('Contract saved successfully.');
   };
   function editHarvestForm(cloudId) {
