@@ -3147,7 +3147,39 @@ if (loadsError) {
   }
 
 });
-  document.getElementById('weeklyContractSummary').innerHTML = '';
+  const arugula = Number(data?.arugula_lbs ?? 0);
+
+const spinach = Number(data?.spinach_lbs ?? 0);
+
+const cress = Number(data?.cress_lbs ?? 0);
+
+document.getElementById('weeklyContractSummary').innerHTML = `
+
+  <div class="card">
+
+    <h3>Weekly Contract vs. Actual Purchased – TLC</h3>
+
+    <p>Week: ${weekStart} to ${week}</p>
+
+    <h3>Actual Purchased</h3>
+
+    <p>Arúgula: ${purchased.arugula.toLocaleString()} lb</p>
+
+    <p>Spinach: ${purchased.spinach.toLocaleString()} lb</p>
+
+    <p>Cress: ${purchased.cress.toLocaleString()} lb</p>
+
+    <h3>Difference vs. Contract</h3>
+
+    <p>Arúgula: ${(purchased.arugula - arugula).toLocaleString()} lb</p>
+
+    <p>Spinach: ${(purchased.spinach - spinach).toLocaleString()} lb</p>
+
+    <p>Cress: ${(purchased.cress - cress).toLocaleString()} lb</p>
+
+  </div>
+
+`;
 
 };
   function editHarvestForm(cloudId) {
