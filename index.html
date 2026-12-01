@@ -3180,22 +3180,69 @@ document.getElementById('weeklyContractSummary').innerHTML = `
 
     <p>Week: ${weekStart} to ${week}</p>
 
-    <h3>Actual Purchased</h3>
+    <div style="overflow-x:auto">
 
-    <p>Arúgula: ${purchased.arugula.toLocaleString()} lb</p>
+  <table style="width:100%;text-align:left">
 
-    <p>Spinach: ${purchased.spinach.toLocaleString()} lb</p>
+    <thead>
 
-    <p>Cress: ${purchased.cress.toLocaleString()} lb</p>
+      <tr>
 
-    <h3>Difference vs. Contract</h3>
+        <th>Product</th>
 
-    <p>Arúgula: ${(purchased.arugula - arugula).toLocaleString()} lb</p>
+        <th>Contracted</th>
 
-    <p>Spinach: ${(purchased.spinach - spinach).toLocaleString()} lb</p>
+        <th>Purchased</th>
 
-    <p>Cress: ${(purchased.cress - cress).toLocaleString()} lb</p>
+        <th>Difference</th>
 
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      <tr>
+
+        <td>Arúgula</td>
+
+        <td>${arugula.toLocaleString()}</td>
+
+        <td>${purchased.arugula.toLocaleString()}</td>
+
+        <td>${(purchased.arugula - arugula).toLocaleString()}</td>
+
+      </tr>
+
+      <tr>
+
+        <td>Spinach</td>
+
+        <td>${spinach.toLocaleString()}</td>
+
+        <td>${purchased.spinach.toLocaleString()}</td>
+
+        <td>${(purchased.spinach - spinach).toLocaleString()}</td>
+
+      </tr>
+
+      <tr>
+
+        <td>Cress</td>
+
+        <td>${cress.toLocaleString()}</td>
+
+        <td>${purchased.cress.toLocaleString()}</td>
+
+        <td>${(purchased.cress - cress).toLocaleString()}</td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
   </div>
 
 `;
