@@ -3117,21 +3117,45 @@ alert('Contract saved successfully.');
 
   }
 
-  const { data: contracts, error } = await supabaseClient
+  const contracts = [];
 
-  .from('weekly_contracts')
+const contractPageSize = 1000;
 
-  .select('arugula_lbs,spinach_lbs,cress_lbs')
+let contractOffset = 0;
 
-  .gte('week_ending', from)
+while (true) {
 
-  .lte('week_ending', to);
+  const { data, error } = await supabaseClient
 
-if (error) {
+    .from('weekly_contracts')
 
-  alert('Could not load contracts: ' + error.message);
+    .select('week_ending,arugula_lbs,spinach_lbs,cress_lbs')
 
-  return;
+    .gte('week_ending', from)
+
+    .lte('week_ending', to)
+
+    .order('week_ending', { ascending: true })
+
+    .range(contractOffset, contractOffset + contractPageSize - 1);
+
+  if (error) {
+
+    alert('Could not load contracts: ' + error.message);
+
+    return;
+
+  }
+
+  contracts.push(...(data || []));
+
+  if (!data || data.length < contractPageSize) {
+
+    break;
+
+  }
+
+  contractOffset += contractPageSize;
 
 }
 
