@@ -3146,9 +3146,15 @@ const totals = { arugula: 0, spinach: 0, cress: 0 };
   totals.cress += Number(contract.cress_lbs) || 0;
 
 });
-const { data: summaryLoads, error: summaryLoadsError } =
+const summaryLoads = [];
 
-  await supabaseClient
+const pageSize = 1000;
+
+let offset = 0;
+
+while (true) {
+
+  const { data, error } = await supabaseClient
 
     .from('loads')
 
@@ -3158,13 +3164,29 @@ const { data: summaryLoads, error: summaryLoadsError } =
 
     .gte('harvest_date', from)
 
-    .lte('harvest_date', to);
+    .lte('harvest_date', to)
 
-if (summaryLoadsError) {
+    .order('id', { ascending: true })
 
-  alert('Could not load purchases: ' + summaryLoadsError.message);
+    .range(offset, offset + pageSize - 1);
 
-  return;
+  if (error) {
+
+    alert('Could not load purchases: ' + error.message);
+
+    return;
+
+  }
+
+  summaryLoads.push(...(data || []));
+
+  if (!data || data.length < pageSize) {
+
+    break;
+
+  }
+
+  offset += pageSize;
 
 }
 
