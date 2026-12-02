@@ -3292,7 +3292,39 @@ document.getElementById('forecastTable').addEventListener('change', function(e) 
 
   preview.style.display = 'block';
 
-  preview.textContent = 'Weekly Harvest Forecast Preview';
+  preview.innerHTML = `
+
+  <div style="background:#203e2b;color:white;padding:16px;border-radius:10px;">
+
+    <h2 style="margin:0;color:white;">FIELD SCOUT</h2>
+
+    <p>Western Farming Operations</p>
+
+    <h3 style="color:white;">Weekly Harvest Forecast</h3>
+
+  </div>
+
+  <h3>Forecast Summary</h3>
+
+  <div id="previewSummary"></div>
+
+  <h3 style="background:#315c3b;color:white;padding:10px;">ARUGULA</h3>
+
+  <div id="previewArugula"></div>
+
+  <h3 style="background:#537a43;color:white;padding:10px;">SPINACH</h3>
+
+  <div id="previewSpinach"></div>
+
+  <h3 style="background:#6c8858;color:white;padding:10px;">CRESS</h3>
+
+  <div id="previewCress"></div>
+
+  <h3>Observations</h3>
+
+  <div id="previewObservations"></div>
+
+`;
 
 });
   document.getElementById('saveContractBtn').onclick = async function() {
