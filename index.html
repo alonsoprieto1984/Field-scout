@@ -2991,6 +2991,19 @@ const reportsButton = [...menuOptions.querySelectorAll('button')]
   .find(b => b.textContent.includes('Reports'));
 
 menuOptions.insertBefore(contractsButton, reportsButton || null);
+  const forecastButton = document.createElement('button');
+
+forecastButton.textContent = '📋 Weekly Harvest Forecast';
+
+forecastButton.style.textAlign = 'left';
+forecastButton.style.padding = '12px 24px';
+
+forecastButton.onclick = () => {
+  menuOptions.style.display = 'none';
+  go('weeklyForecastPage');
+};
+
+menuOptions.insertBefore(forecastButton, reportsButton || null);
 menuNav.appendChild(menuButton);
   document.getElementById('saveContractBtn').onclick = async function() {
 
