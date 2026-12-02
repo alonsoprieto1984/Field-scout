@@ -200,7 +200,13 @@
          style="overflow-x:auto">
 
     </div>
+<button type="button" id="forecastPreviewBtn">
 
+  Preview Report
+
+</button>
+
+<div id="forecastPreview" style="display:none; margin-top:20px;"></div>
   </div>
 
 </section>
@@ -3278,6 +3284,15 @@ document.getElementById('forecastTable').addEventListener('change', function(e) 
     updateForecastTotals();
 
   }
+
+});
+  document.getElementById('forecastPreviewBtn').addEventListener('click', function () {
+
+  const preview = document.getElementById('forecastPreview');
+
+  preview.style.display = 'block';
+
+  preview.textContent = 'Weekly Harvest Forecast Preview';
 
 });
   document.getElementById('saveContractBtn').onclick = async function() {
