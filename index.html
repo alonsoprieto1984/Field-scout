@@ -3095,7 +3095,7 @@ if (loadsError) {
 `;
 alert('Contract saved successfully.');
   };
-  document.getElementById('viewContractSummaryBtn').onclick = function() {
+  document.getElementById('viewContractSummaryBtn').onclick = async function() {
 
   const from = document.getElementById('contractSummaryFrom').value;
 
@@ -3117,9 +3117,47 @@ alert('Contract saved successfully.');
 
   }
 
-  document.getElementById('contractSummaryResults').textContent =
+  const { data: contracts, error } = await supabaseClient
 
-    'Date range selected: ' + from + ' to ' + to;
+  .from('weekly_contracts')
+
+  .select('arugula_lbs,spinach_lbs,cress_lbs')
+
+  .gte('week_ending', from)
+
+  .lte('week_ending', to);
+
+if (error) {
+
+  alert('Could not load contracts: ' + error.message);
+
+  return;
+
+}
+
+const totals = { arugula: 0, spinach: 0, cress: 0 };
+
+(contracts || []).forEach(contract => {
+
+  totals.arugula += Number(contract.arugula_lbs) || 0;
+
+  totals.spinach += Number(contract.spinach_lbs) || 0;
+
+  totals.cress += Number(contract.cress_lbs) || 0;
+
+});
+
+document.getElementById('contractSummaryResults').innerHTML = `
+
+  <p>From: ${from} | To: ${to}</p>
+
+  <p>Arúgula Contracted: ${totals.arugula.toLocaleString()} lb</p>
+
+  <p>Spinach Contracted: ${totals.spinach.toLocaleString()} lb</p>
+
+  <p>Cress Contracted: ${totals.cress.toLocaleString()} lb</p>
+
+`;
 
 };
   document.getElementById('contractWeekEnding').onchange = async function() {
