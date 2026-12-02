@@ -3086,7 +3086,7 @@ menuNav.appendChild(menuButton);
     <thead>
 
       <tr>
-
+<th>Include</th>
         <th>Product</th>
 
         <th>TLC Lot</th>
@@ -3110,7 +3110,17 @@ menuNav.appendChild(menuButton);
       ${candidates.map(p => `
 
         <tr>
+<td>
 
+  <input type="checkbox"
+
+         class="forecastInclude"
+
+         checked
+
+         style="width:20px;height:20px">
+
+</td>
           <td>${esc(p.product || '')}</td>
 
           <td>${esc(p.lot || '')}</td>
