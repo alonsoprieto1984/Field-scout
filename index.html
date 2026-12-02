@@ -3146,6 +3146,31 @@ data-planting-id="${esc(String(p.id))}"
 `;
 
 };
+  document.getElementById('forecastTable').addEventListener('change', function(e) {
+
+  if (!e.target.classList.contains('forecastInclude')) return;
+
+  const selectedIds = [...this.querySelectorAll('.forecastInclude:checked')]
+
+    .map(box => box.dataset.plantingId);
+
+  window.forecastSelectedIds = selectedIds;
+
+  let counter = document.getElementById('forecastSelectedCount');
+
+  if (!counter) {
+
+    counter = document.createElement('p');
+
+    counter.id = 'forecastSelectedCount';
+
+    this.prepend(counter);
+
+  }
+
+  counter.textContent = selectedIds.length + ' plantings selected.';
+
+});
   document.getElementById('saveContractBtn').onclick = async function() {
 
   const week = document.getElementById('contractWeekEnding').value;
