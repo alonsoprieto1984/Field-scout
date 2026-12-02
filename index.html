@@ -3029,6 +3029,59 @@ forecastButton.onclick = () => {
 
 menuOptions.insertBefore(forecastButton, reportsButton || null);
 menuNav.appendChild(menuButton);
+  document.getElementById('forecastFindBtn').onclick = async function() {
+
+  const from = document.getElementById('forecastDateFrom').value;
+
+  const to = document.getElementById('forecastDateTo').value;
+
+  const results = document.getElementById('forecastTable');
+
+  if (!from || !to || from > to) {
+
+    alert('Please select a valid date range.');
+
+    return;
+
+  }
+
+  results.textContent = 'Searching plantings...';
+
+  const { data, error } = await supabaseClient
+
+    .from('plantings')
+
+    .select('id,ref,product,ranch,lot,acres,variety,harvest_date,status')
+
+    .gte('harvest_date', from)
+
+    .lte('harvest_date', to)
+
+    .order('harvest_date', { ascending: true });
+
+  if (error) {
+
+    results.textContent = '';
+
+    alert('Could not find plantings: ' + error.message);
+
+    return;
+
+  }
+
+  const candidates = (data || []).filter(p =>
+
+    !['Harvested', 'Closed', 'No Harvest'].includes(p.status)
+
+  );
+
+  window.forecastCandidates = candidates;
+
+  results.textContent =
+
+    candidates.length + ' plantings found.';
+
+};
   document.getElementById('saveContractBtn').onclick = async function() {
 
   const week = document.getElementById('contractWeekEnding').value;
