@@ -3077,9 +3077,63 @@ menuNav.appendChild(menuButton);
 
   window.forecastCandidates = candidates;
 
-  results.textContent =
+  results.innerHTML = `
 
-    candidates.length + ' plantings found.';
+  <p>${candidates.length} plantings found.</p>
+
+  <table style="width:100%;min-width:760px;text-align:left">
+
+    <thead>
+
+      <tr>
+
+        <th>Product</th>
+
+        <th>TLC Lot</th>
+
+        <th>Ranch</th>
+
+        <th>Acres</th>
+
+        <th>Projected Harvest</th>
+
+        <th>Variety</th>
+
+        <th>Status</th>
+
+      </tr>
+
+    </thead>
+
+    <tbody>
+
+      ${candidates.map(p => `
+
+        <tr>
+
+          <td>${esc(p.product || '')}</td>
+
+          <td>${esc(p.lot || '')}</td>
+
+          <td>${esc(p.ranch || '')}</td>
+
+          <td>${Number(p.acres) || 0}</td>
+
+          <td>${esc(p.harvest_date || '')}</td>
+
+          <td>${esc(p.variety || '')}</td>
+
+          <td>${esc(p.status || '')}</td>
+
+        </tr>
+
+      `).join('')}
+
+    </tbody>
+
+  </table>
+
+`;
 
 };
   document.getElementById('saveContractBtn').onclick = async function() {
