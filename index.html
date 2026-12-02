@@ -3197,6 +3197,89 @@ data-planting-id="${esc(String(p.id))}"
   counter.textContent = selectedIds.length + ' plantings selected.';
 
 });
+  function updateForecastTotals() {
+
+  const table = document.getElementById('forecastTable');
+
+  const totals = {
+
+    arugula: 0,
+
+    spinach: 0,
+
+    cress: 0
+
+  };
+
+  table.querySelectorAll('tbody tr').forEach(row => {
+
+    const include = row.querySelector('.forecastInclude');
+
+    if (!include || !include.checked) return;
+
+    const product = row.cells[1].textContent.trim().toLowerCase();
+
+    const lbs = Number(row.querySelector('.forecastLbs')?.value || 0);
+
+    if (!Number.isFinite(lbs) || lbs < 0) return;
+
+    if (product.includes('rúgula') || product.includes('rugula')) {
+
+      totals.arugula += lbs;
+
+    } else if (product.includes('spinach') || product.includes('espinaca')) {
+
+      totals.spinach += lbs;
+
+    } else if (product.includes('cress')) {
+
+      totals.cress += lbs;
+
+    }
+
+  });
+
+  let summary = document.getElementById('forecastLbsTotals');
+
+  if (!summary) {
+
+    summary = document.createElement('div');
+
+    summary.id = 'forecastLbsTotals';
+
+    table.prepend(summary);
+
+  }
+
+  summary.textContent =
+
+    'Arugula: ' + totals.arugula.toLocaleString() + ' lb | ' +
+
+    'Spinach: ' + totals.spinach.toLocaleString() + ' lb | ' +
+
+    'Cress: ' + totals.cress.toLocaleString() + ' lb';
+
+}
+
+document.getElementById('forecastTable').addEventListener('input', function(e) {
+
+  if (e.target.classList.contains('forecastLbs')) {
+
+    updateForecastTotals();
+
+  }
+
+});
+
+document.getElementById('forecastTable').addEventListener('change', function(e) {
+
+  if (e.target.classList.contains('forecastInclude')) {
+
+    updateForecastTotals();
+
+  }
+
+});
   document.getElementById('saveContractBtn').onclick = async function() {
 
   const week = document.getElementById('contractWeekEnding').value;
