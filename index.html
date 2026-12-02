@@ -3352,13 +3352,21 @@ document.querySelectorAll('#forecastTable tbody tr').forEach(row => {
 
   const item = {
 
-    lot: row.cells[2].textContent.trim(),
+  lot: row.cells[2].textContent.trim(),
 
-    ranch: row.cells[3].textContent.trim(),
+  ranch: row.cells[3].textContent.trim(),
 
-    lbs: Number.isFinite(lbs) && lbs >= 0 ? lbs : 0
+  acres: row.cells[4].textContent.trim(),
 
-  };
+  harvest: row.cells[5].textContent.trim(),
+
+  variety: row.cells[6].textContent.trim(),
+
+  status: row.cells[7].textContent.trim(),
+
+  lbs: Number.isFinite(lbs) && lbs >= 0 ? lbs : 0
+
+};
 
   if (product.includes('rúgula') || product.includes('arugula')) {
 
@@ -3382,7 +3390,9 @@ document.querySelectorAll('#forecastTable tbody tr').forEach(row => {
   const table = document.createElement('table');
 
   table.style.width = '100%';
+table.style.minWidth = '850px';
 
+container.style.overflowX = 'auto';
   table.style.borderCollapse = 'collapse';
 
   table.innerHTML = `
@@ -3394,7 +3404,13 @@ document.querySelectorAll('#forecastTable tbody tr').forEach(row => {
         <th>TLC Lot</th>
 
         <th>Ranch</th>
+       <th>Acres</th>
 
+<th>Projected Harvest</th>
+
+<th>Variety</th>
+
+<th>Status</th>
         <th>LB Forecast</th>
 
       </tr>
@@ -3414,7 +3430,13 @@ document.querySelectorAll('#forecastTable tbody tr').forEach(row => {
     tr.insertCell().textContent = item.lot;
 
     tr.insertCell().textContent = item.ranch;
+tr.insertCell().textContent = item.acres;
 
+tr.insertCell().textContent = item.harvest;
+
+tr.insertCell().textContent = item.variety;
+
+tr.insertCell().textContent = item.status;
     tr.insertCell().textContent = item.lbs.toLocaleString('en-US');
 
   });
@@ -3429,7 +3451,7 @@ document.querySelectorAll('#forecastTable tbody tr').forEach(row => {
 
   const label = totalRow.insertCell();
 
-  label.colSpan = 2;
+  label.colSpan = 6;
 
   label.textContent = 'TOTAL';
 
