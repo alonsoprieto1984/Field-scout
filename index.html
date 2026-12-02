@@ -3100,7 +3100,7 @@ menuNav.appendChild(menuButton);
         <th>Variety</th>
 
         <th>Status</th>
-
+<th>LB Forecast</th>
       </tr>
 
     </thead>
@@ -3134,7 +3134,21 @@ data-planting-id="${esc(String(p.id))}"
           <td>${esc(p.variety || '')}</td>
 
           <td>${esc(p.status || '')}</td>
+<td>
 
+  <input type="number"
+
+         class="forecastLbs"
+
+         min="0"
+
+         step="1"
+
+         placeholder="0"
+
+         style="width:110px">
+
+</td>
         </tr>
 
       `).join('')}
