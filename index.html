@@ -3325,7 +3325,11 @@ document.getElementById('forecastTable').addEventListener('change', function(e) 
   <div id="previewObservations"></div>
 
 `;
+updateForecastTotals();
 
+document.getElementById('previewSummary').textContent =
+
+  document.getElementById('forecastLbsTotals').textContent;
 });
   document.getElementById('saveContractBtn').onclick = async function() {
 
