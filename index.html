@@ -3203,11 +3203,69 @@ document.getElementById('contractSummaryResults').innerHTML = `
 
   <p>From: ${from} | To: ${to}</p>
 
-  <p>Arúgula Contracted: ${totals.arugula.toLocaleString()} lb</p>
+  <div style="overflow-x:auto">
 
-  <p>Spinach Contracted: ${totals.spinach.toLocaleString()} lb</p>
+    <table style="width:100%;text-align:left">
 
-  <p>Cress Contracted: ${totals.cress.toLocaleString()} lb</p>
+      <thead>
+
+        <tr>
+
+          <th>Product</th>
+
+          <th>Contracted</th>
+
+          <th>Purchased</th>
+
+          <th>Difference</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+
+          <td>Arúgula</td>
+
+          <td>${totals.arugula.toLocaleString()}</td>
+
+          <td>${purchasedTotals.arugula.toLocaleString()}</td>
+
+          <td>${(purchasedTotals.arugula - totals.arugula).toLocaleString()}</td>
+
+        </tr>
+
+        <tr>
+
+          <td>Spinach</td>
+
+          <td>${totals.spinach.toLocaleString()}</td>
+
+          <td>${purchasedTotals.spinach.toLocaleString()}</td>
+
+          <td>${(purchasedTotals.spinach - totals.spinach).toLocaleString()}</td>
+
+        </tr>
+
+        <tr>
+
+          <td>Cress</td>
+
+          <td>${totals.cress.toLocaleString()}</td>
+
+          <td>${purchasedTotals.cress.toLocaleString()}</td>
+
+          <td>${(purchasedTotals.cress - totals.cress).toLocaleString()}</td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
 
 `;
 
