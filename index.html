@@ -3057,7 +3057,7 @@ menuNav.appendChild(menuButton);
 
     .from('plantings')
 
-    .select('id,ref,product,ranch,lot,acres,variety,harvest_date,status')
+    .select('id,ref,product,ranch,lot,acres,variety,harvest_date,status,scouts(size_inches,scout_date,created_at)')
 
     .gte('harvest_date', from)
 
@@ -3105,7 +3105,7 @@ menuNav.appendChild(menuButton);
 
         <th>Variety</th>
 
-        <th>Status</th>
+        <th>Size (in)</th>
 <th>LB Forecast</th>
 <th>Observations</th>
       </tr>
@@ -3140,7 +3140,7 @@ data-planting-id="${esc(String(p.id))}"
 
           <td>${esc(p.variety || '')}</td>
 
-          <td>${esc(p.status || '')}</td>
+          <td>${esc([...(p.scouts || [])].sort((a,b) => b.scout_date.localeCompare(a.scout_date) || new Date(b.created_at) - new Date(a.created_at))[0]?.size_inches ?? '')}</td>
 <td>
 
   <input type="number"
@@ -3359,7 +3359,7 @@ document.querySelectorAll('#forecastTable tbody tr').forEach(row => {
 
   variety: row.cells[6].textContent.trim(),
 
-  status: row.cells[7].textContent.trim(),
+  size: row.cells[7].textContent.trim(),
 notes: row.querySelector('.forecastNotes')?.value.trim() || '',
   lbs: Number.isFinite(lbs) && lbs >= 0 ? lbs : 0
 
@@ -3407,7 +3407,7 @@ container.style.overflowX = 'auto';
 
 <th>Variety</th>
 
-<th>Status</th>
+<th>Size (in)</th>
         <th>LB Forecast</th>
 <th>Observations</th>
       </tr>
@@ -3433,7 +3433,7 @@ tr.insertCell().textContent = item.harvest;
 
 tr.insertCell().textContent = item.variety;
 
-tr.insertCell().textContent = item.status;
+tr.insertCell().textContent = item.size;
     tr.insertCell().textContent = item.lbs.toLocaleString('en-US');
 tr.insertCell().textContent = item.notes;
   });
