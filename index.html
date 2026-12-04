@@ -3095,7 +3095,7 @@ menuNav.appendChild(menuButton);
 <th>Include</th>
         <th>Product</th>
 
-        <th>TLC Lot</th>
+        <th>Planting ID</th>
 
         <th>Ranch</th>
 
@@ -3130,7 +3130,7 @@ data-planting-id="${esc(String(p.id))}"
 </td>
           <td>${esc(p.product || '')}</td>
 
-          <td>${esc(p.lot || '')}</td>
+          <td>${esc(p.ref || '')}</td>
 
           <td>${esc(p.ranch || '')}</td>
 
@@ -3401,7 +3401,7 @@ container.style.overflowX = 'auto';
 
       <tr>
 
-        <th>TLC Lot</th>
+        <th>Planting ID</th>
 
         <th>Ranch</th>
        <th>Acres</th>
