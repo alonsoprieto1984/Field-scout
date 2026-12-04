@@ -3320,10 +3320,7 @@ document.getElementById('forecastTable').addEventListener('change', function(e) 
 
   <div id="previewCress"></div>
 
-  <h3>Observations</h3>
-
-  <div id="previewObservations"></div>
-
+  
 `;
 updateForecastTotals();
 
@@ -3412,7 +3409,7 @@ container.style.overflowX = 'auto';
 
 <th>Status</th>
         <th>LB Forecast</th>
-
+<th>Observations</th>
       </tr>
 
     </thead>
@@ -3438,7 +3435,7 @@ tr.insertCell().textContent = item.variety;
 
 tr.insertCell().textContent = item.status;
     tr.insertCell().textContent = item.lbs.toLocaleString('en-US');
-
+tr.insertCell().textContent = item.notes;
   });
 
   const total = items.reduce((sum, item) => sum + item.lbs, 0);
@@ -3458,7 +3455,7 @@ tr.insertCell().textContent = item.status;
   totalRow.insertCell().textContent =
 
     total.toLocaleString('en-US') + ' lb';
-
+totalRow.insertCell();
   container.replaceChildren(table);
 
 }
@@ -3468,37 +3465,7 @@ renderForecastGroup('previewArugula', groups.arugula);
 renderForecastGroup('previewSpinach', groups.spinach);
 
 renderForecastGroup('previewCress', groups.cress);
-const observations = document.getElementById('previewObservations');
 
-const notedItems = [
-
-  ...groups.arugula,
-
-  ...groups.spinach,
-
-  ...groups.cress
-
-].filter(item => item.notes);
-
-if (notedItems.length === 0) {
-
-  observations.textContent = 'No observations.';
-
-} else {
-
-  notedItems.forEach(item => {
-
-    const p = document.createElement('p');
-
-    p.style.overflowWrap = 'anywhere';
-
-    p.textContent = item.lot + ': ' + item.notes;
-
-    observations.appendChild(p);
-
-  });
-
-}
   });
   document.getElementById('saveContractBtn').onclick = async function() {
 
