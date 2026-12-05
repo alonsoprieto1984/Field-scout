@@ -205,7 +205,11 @@
   Preview Report
 
 </button>
+<button type="button" id="forecastSaveBtn" disabled>
 
+  Save Forecast
+
+</button>
 <div id="forecastPreview" style="display:none; margin-top:20px;"></div>
   </div>
 
@@ -3465,8 +3469,46 @@ renderForecastGroup('previewArugula', groups.arugula);
 renderForecastGroup('previewSpinach', groups.spinach);
 
 renderForecastGroup('previewCress', groups.cress);
+window.forecastPreviewData = groups;
+document.getElementById('forecastSaveBtn').disabled = true;
+ window.forecastPreviewFrom =
 
-  });
+  document.getElementById('forecastDateFrom').value;
+
+window.forecastPreviewTo =
+
+  document.getElementById('forecastDateTo').value;
+});
+    document.getElementById('forecastSaveBtn').onclick = async function() {
+
+  if (window.fieldScoutRole !== 'admin') return;
+
+  const groups = window.forecastPreviewData;
+
+  const from = window.forecastPreviewFrom;
+
+  const to = window.forecastPreviewTo;
+
+  if (!groups || !from || !to || from > to) {
+
+    alert('Please generate a valid forecast preview first.');
+
+    return;
+
+  }
+const forecastData = {
+year: Number(to.substring(0, 4)),
+
+region: 'Western',
+  harvest_from: from,
+
+  harvest_to: to,
+
+  forecast_data: groups
+
+};
+};
+  
   document.getElementById('saveContractBtn').onclick = async function() {
 
   const week = document.getElementById('contractWeekEnding').value;
