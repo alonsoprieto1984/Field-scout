@@ -3583,7 +3583,35 @@ alert('Forecast saved successfully.');
 
   window.savedForecasts = data;
 
-  alert('Saved forecasts found: ' + data.length);
+  const history = document.getElementById('forecastHistory');
+
+history.style.display = 'block';
+
+history.replaceChildren();
+
+const heading = document.createElement('h3');
+
+heading.textContent = 'Saved Forecasts';
+
+history.appendChild(heading);
+
+if (!data.length) {
+
+  history.append('No saved forecasts found.');
+
+}
+
+data.forEach(forecast => {
+
+  const row = document.createElement('div');
+
+  row.style.cssText = 'padding:12px; margin-bottom:10px; border:1px solid #ddd; border-radius:8px;';
+
+  row.textContent = 'Week ' + forecast.week + ' - ' + forecast.year + ' | ' + forecast.region;
+
+  history.appendChild(row);
+
+});
 
 };
   document.getElementById('saveContractBtn').onclick = async function() {
