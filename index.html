@@ -3533,7 +3533,15 @@ region: 'Western',
 
 if (error) {
 
+  if (error.code === '23505') {
+
+  alert('A forecast already exists for this week.');
+
+} else {
+
   alert('Could not save forecast: ' + error.message);
+
+}
 
   return;
 
