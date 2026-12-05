@@ -3521,6 +3521,21 @@ region: 'Western',
   forecast_data: groups
 
 };
+ const { error } = await supabaseClient
+
+  .from('weekly_forecasts')
+
+  .insert(forecastData);
+
+if (error) {
+
+  alert('Could not save forecast: ' + error.message);
+
+  return;
+
+}
+
+alert('Forecast saved successfully.');     
 };
   
   document.getElementById('saveContractBtn').onclick = async function() {
