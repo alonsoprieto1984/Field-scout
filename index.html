@@ -3503,6 +3503,13 @@ window.forecastPreviewTo =
   return;
 
 }
+      if (new Date(from + 'T12:00:00Z').getUTCDay() !== 0) {
+
+  alert('Forecast starting date must be a Sunday.');
+
+  return;
+
+}
 const forecastData = {
 year: Number(to.substring(0, 4)),
 week: Math.ceil(Number(to.slice(8, 10)) / 7 + (Date.UTC(Number(to.slice(0, 4)), Number(to.slice(5, 7)) - 1, 1) - Date.UTC(Number(to.slice(0, 4)), 0, 1)) / 604800000),
