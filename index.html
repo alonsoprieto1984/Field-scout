@@ -3470,7 +3470,11 @@ renderForecastGroup('previewSpinach', groups.spinach);
 
 renderForecastGroup('previewCress', groups.cress);
 window.forecastPreviewData = groups;
-document.getElementById('forecastSaveBtn').disabled = true;
+document.getElementById('forecastSaveBtn').disabled =
+
+  window.fieldScoutRole !== 'admin' ||
+
+  !Object.values(groups).some(items => items.length > 0);
  window.forecastPreviewFrom =
 
   document.getElementById('forecastDateFrom').value;
