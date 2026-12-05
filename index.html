@@ -3561,7 +3561,31 @@ if (error) {
 
 alert('Forecast saved successfully.');     
 };
-  
+  document.getElementById('forecastHistoryBtn').onclick = async function() {
+
+  const { data, error } = await supabaseClient
+
+    .from('weekly_forecasts')
+
+    .select('*')
+
+    .order('year', { ascending: false })
+
+    .order('week', { ascending: false });
+
+  if (error) {
+
+    alert('Could not load forecasts: ' + error.message);
+
+    return;
+
+  }
+
+  window.savedForecasts = data;
+
+  alert('Saved forecasts found: ' + data.length);
+
+};
   document.getElementById('saveContractBtn').onclick = async function() {
 
   const week = document.getElementById('contractWeekEnding').value;
