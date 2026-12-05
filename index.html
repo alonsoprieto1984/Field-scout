@@ -3608,7 +3608,15 @@ data.forEach(forecast => {
   row.style.cssText = 'padding:12px; margin-bottom:10px; border:1px solid #ddd; border-radius:8px;';
 
   row.textContent = 'Week ' + forecast.week + ' - ' + forecast.year + ' | ' + forecast.region;
+const viewBtn = document.createElement('button');
 
+viewBtn.type = 'button';
+
+viewBtn.textContent = 'View Report';
+
+viewBtn.style.marginLeft = '10px';
+
+row.appendChild(viewBtn);
   history.appendChild(row);
 
 });
