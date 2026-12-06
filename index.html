@@ -3721,7 +3721,7 @@ saveEditBtn.textContent = 'Save Changes';
 
 saveEditBtn.style.cssText = 'width:100%;margin-top:15px;';
 
-saveEditBtn.onclick = function() {
+saveEditBtn.onclick = async function() {
 
   if (window.fieldScoutRole !== 'admin') return;
 
@@ -3743,7 +3743,55 @@ saveEditBtn.onclick = function() {
 
   }
 
-  alert('Forecast changes are valid.');
+  if (!confirm('Save changes to this forecast?')) return;
+
+  saveEditBtn.disabled = true;
+
+  try {
+
+    const { data, error } = await supabaseClient
+
+      .from('weekly_forecasts')
+
+      .update({
+
+        forecast_data: groups,
+
+        updated_at: new Date().toISOString()
+
+      })
+
+      .eq('id', forecast.id)
+
+      .select('id')
+
+      .single();
+
+    if (error || !data) {
+
+      alert('Could not update forecast: ' + (error?.message || 'Record not found.'));
+
+      return;
+
+    }
+
+    alert('Forecast updated successfully.');
+
+    document.getElementById('forecastHistoryBtn').click();
+
+    preview.replaceChildren();
+
+    preview.style.display = 'none';
+
+  } catch (error) {
+
+    alert('Could not update forecast: ' + error.message);
+
+  } finally {
+
+    saveEditBtn.disabled = false;
+
+  }
 
 };
 
