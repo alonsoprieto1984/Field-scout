@@ -3637,7 +3637,23 @@ dates.textContent = forecast.harvest_from + ' to ' + forecast.harvest_to;
 
 preview.appendChild(dates);
 const groups = forecast.forecast_data || {};
+const summaryTitle = document.createElement('h3');
 
+summaryTitle.textContent = 'Forecast Summary';
+
+preview.appendChild(summaryTitle);
+
+const summary = document.createElement('p');
+
+summary.textContent = ['arugula', 'spinach', 'cress'].map(product => {
+
+  const total = (groups[product] || []).reduce((sum, item) => sum + Number(item.lbs || 0), 0);
+
+  return product.charAt(0).toUpperCase() + product.slice(1) + ': ' + total.toLocaleString('en-US') + ' lb';
+
+}).join(' | ');
+
+preview.appendChild(summary);
 ['arugula', 'spinach', 'cress'].forEach(product => {
 
   const heading = document.createElement('h3');
