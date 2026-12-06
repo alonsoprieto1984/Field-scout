@@ -3677,7 +3677,23 @@ const groups = forecast.forecast_data || {};
     });
 
   });
+const total = items.reduce((sum, item) => sum + Number(item.lbs || 0), 0);
 
+const totalRow = tbody.insertRow();
+
+totalRow.style.fontWeight = 'bold';
+
+totalRow.style.borderTop = '2px solid #315c3b';
+
+const label = totalRow.insertCell();
+
+label.colSpan = 6;
+
+label.textContent = 'TOTAL';
+
+totalRow.insertCell().textContent = total.toLocaleString('en-US') + ' lb';
+
+totalRow.insertCell();
   container.appendChild(table);
 
   preview.appendChild(container);
