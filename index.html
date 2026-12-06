@@ -3985,7 +3985,115 @@ exportBtn.type = 'button';
 exportBtn.textContent = 'Export to Excel';
 
 exportBtn.style.cssText = 'width:100%;margin-top:20px;';
+exportBtn.onclick = function() {
 
+  if (typeof XLSX === 'undefined') {
+
+    alert('Excel library is not available.');
+
+    return;
+
+  }
+
+  const rows = [
+
+    ['FIELD SCOUT'],
+
+    ['Western Farming Operations'],
+
+    ['Weekly Harvest Forecast'],
+
+    ['Week', forecast.week, 'Year', forecast.year],
+
+    ['From', forecast.harvest_from, 'To', forecast.harvest_to],
+
+    [],
+
+    ['Forecast Summary']
+
+  ];
+
+  ['arugula', 'spinach', 'cress'].forEach(product => {
+
+    const total = (groups[product] || []).reduce(
+
+      (sum, item) => sum + Number(item.lbs || 0), 0
+
+    );
+
+    rows.push([product.toUpperCase(), total]);
+
+  });
+
+  ['arugula', 'spinach', 'cress'].forEach(product => {
+
+    rows.push([]);
+
+    rows.push([product.toUpperCase()]);
+
+    rows.push([
+
+      'Planting ID', 'Ranch', 'Acres',
+
+      'Projected Harvest', 'Variety',
+
+      'Size (in)', 'LB Forecast', 'Observations'
+
+    ]);
+
+    const items = groups[product] || [];
+
+    items.forEach(item => {
+
+      rows.push([
+
+        item.lot, item.ranch, Number(item.acres || 0),
+
+        item.harvest, item.variety, item.size,
+
+        Number(item.lbs || 0), item.notes || ''
+
+      ]);
+
+    });
+
+    const total = items.reduce(
+
+      (sum, item) => sum + Number(item.lbs || 0), 0
+
+    );
+
+    rows.push(['TOTAL', '', '', '', '', '', total]);
+
+  });
+
+  const worksheet = XLSX.utils.aoa_to_sheet(rows);
+
+  worksheet['!cols'] = [
+
+    {wch:18}, {wch:25}, {wch:12}, {wch:22},
+
+    {wch:20}, {wch:12}, {wch:18}, {wch:45}
+
+  ];
+
+  const workbook = XLSX.utils.book_new();
+
+  XLSX.utils.book_append_sheet(
+
+    workbook, worksheet, 'Harvest Forecast'
+
+  );
+
+  XLSX.writeFile(workbook,
+
+    'Field_Scout_Forecast_' + forecast.year +
+
+    '_Week_' + forecast.week + '.xlsx'
+
+  );
+
+};
 preview.appendChild(exportBtn);
 
 document.getElementById('forecastSaveBtn').disabled = true;
