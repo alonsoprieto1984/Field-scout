@@ -4068,58 +4068,125 @@ exportBtn.onclick = function() {
 
   });
 
-  const worksheet = XLSX.utils.aoa_to_sheet(rows);
-worksheet['!merges'] = [
+  if (typeof ExcelJS === 'undefined') {
 
-  XLSX.utils.decode_range('A1:H1'),
+  alert('ExcelJS library is not available.');
 
-  XLSX.utils.decode_range('A2:H2'),
+  return;
 
-  XLSX.utils.decode_range('A3:H3'),
+}
 
-  XLSX.utils.decode_range('A7:H7')
+const workbook = new ExcelJS.Workbook();
 
-];
-  rows.forEach((row, index) => {
+const worksheet = workbook.addWorksheet('Harvest Forecast');
 
-  if (row.length === 1 &&
+worksheet.addRows(rows);
 
-      ['ARUGULA', 'SPINACH', 'CRESS'].includes(row[0])) {
+worksheet.columns.forEach((column, index) => {
 
-    worksheet['!merges'].push({
+  column.width = [18, 25, 12, 22, 20, 12, 18, 45][index];
 
-      s: {r:index, c:0},
+});
 
-      e: {r:index, c:7}
+const colors = {
 
-    });
+  ARUGULA: 'FF315C3B',
+
+  SPINACH: 'FF537A43',
+
+  CRESS: 'FF6C8858'
+
+};
+
+function styleHeading(rowNumber, color, size) {
+
+  worksheet.mergeCells('A' + rowNumber + ':H' + rowNumber);
+
+  const cell = worksheet.getCell('A' + rowNumber);
+
+  cell.font = {
+
+    name: 'Calibri',
+
+    bold: true,
+
+    size: size,
+
+    color: {argb:'FFFFFFFF'}
+
+  };
+
+  cell.fill = {
+
+    type:'pattern',
+
+    pattern:'solid',
+
+    fgColor:{argb:color}
+
+  };
+
+  cell.alignment = {
+
+    horizontal:'center',
+
+    vertical:'middle'
+
+  };
+
+  worksheet.getRow(rowNumber).height = 28;
+
+}
+
+styleHeading(1, 'FF233E2C', 22);
+
+styleHeading(2, 'FF233E2C', 14);
+
+styleHeading(3, 'FF233E2C', 16);
+
+styleHeading(7, 'FF315C3B', 14);
+
+rows.forEach((row, index) => {
+
+  if (row.length === 1 && colors[row[0]]) {
+
+    styleHeading(index + 1, colors[row[0]], 14);
 
   }
 
 });
-  worksheet['!cols'] = [
 
-    {wch:18}, {wch:25}, {wch:12}, {wch:22},
+workbook.xlsx.writeBuffer().then(buffer => {
 
-    {wch:20}, {wch:12}, {wch:18}, {wch:45}
+  const blob = new Blob([buffer], {
 
-  ];
+    type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 
-  const workbook = XLSX.utils.book_new();
+  });
 
-  XLSX.utils.book_append_sheet(
+  const url = URL.createObjectURL(blob);
 
-    workbook, worksheet, 'Harvest Forecast'
+  const link = document.createElement('a');
 
-  );
+  link.href = url;
 
-  XLSX.writeFile(workbook,
+  link.download = 'Field_Scout_Forecast_' +
 
-    'Field_Scout_Forecast_' + forecast.year +
+    forecast.year + '_Week_' + forecast.week + '.xlsx';
 
-    '_Week_' + forecast.week + '.xlsx'
+  document.body.appendChild(link);
 
-  );
+  link.click();
+
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+
+}).catch(error => {
+
+  alert('Could not export Excel: ' + error.message);
+
+});
 
 };
 preview.appendChild(exportBtn);
