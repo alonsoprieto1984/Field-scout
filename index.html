@@ -3713,6 +3713,41 @@ const groups = window.editingForecastData || {};
   });
 
 });
+  const saveEditBtn = document.createElement('button');
+
+saveEditBtn.type = 'button';
+
+saveEditBtn.textContent = 'Save Changes';
+
+saveEditBtn.style.cssText = 'width:100%;margin-top:15px;';
+
+saveEditBtn.onclick = function() {
+
+  if (window.fieldScoutRole !== 'admin') return;
+
+  const valid = Object.values(groups).every(items =>
+
+    items.every(item =>
+
+      Number.isSafeInteger(item.lbs) && item.lbs >= 0
+
+    )
+
+  );
+
+  if (!valid) {
+
+    alert('Please enter valid forecast pounds.');
+
+    return;
+
+  }
+
+  alert('Forecast changes are valid.');
+
+};
+
+preview.appendChild(saveEditBtn);
 document.getElementById('forecastSaveBtn').disabled = true;
 
 preview.scrollIntoView({ behavior: 'smooth' });
