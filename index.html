@@ -3168,7 +3168,17 @@ data-planting-id="${esc(String(p.id))}"
 
          step="1"
 
-         placeholder="0"
+         value="${Math.round((Number(p.acres) || 0) * ({
+
+  arugula: 8500,
+
+  spinach: 10000,
+
+  cress: 6000,
+
+  'salad cress': 6000
+
+}[String(p.product || '').trim().toLowerCase()] || 0))}"
 
          style="width:110px">
 
