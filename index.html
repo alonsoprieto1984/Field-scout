@@ -4079,6 +4079,23 @@ worksheet['!merges'] = [
   XLSX.utils.decode_range('A7:H7')
 
 ];
+  rows.forEach((row, index) => {
+
+  if (row.length === 1 &&
+
+      ['ARUGULA', 'SPINACH', 'CRESS'].includes(row[0])) {
+
+    worksheet['!merges'].push({
+
+      s: {r:index, c:0},
+
+      e: {r:index, c:7}
+
+    });
+
+  }
+
+});
   worksheet['!cols'] = [
 
     {wch:18}, {wch:25}, {wch:12}, {wch:22},
