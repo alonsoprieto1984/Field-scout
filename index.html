@@ -3660,7 +3660,17 @@ preview.appendChild(summary);
 
   heading.textContent = product.toUpperCase();
 
-  heading.style.cssText = 'background:#315c3b;color:white;padding:10px;';
+  const colors = {
+
+  arugula: '#315c3b',
+
+  spinach: '#537a43',
+
+  cress: '#6c8858'
+
+};
+
+heading.style.cssText = 'background:' + colors[product] + ';color:white;padding:10px;';
 
   preview.appendChild(heading);
 
