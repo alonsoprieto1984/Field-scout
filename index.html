@@ -3617,7 +3617,17 @@ if (window.fieldScoutRole === 'admin') {
   editBtn.textContent = 'Edit Forecast';
 
   editBtn.style.margin = '8px';
+editBtn.onclick = function() {
 
+  if (window.fieldScoutRole !== 'admin') return;
+
+  window.editingForecastId = forecast.id;
+
+  window.editingForecastData = JSON.parse(JSON.stringify(forecast.forecast_data));
+
+  alert('Editing Week ' + forecast.week + ' - ' + forecast.year);
+
+};
   row.appendChild(editBtn);
 
 }
