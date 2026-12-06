@@ -3619,7 +3619,27 @@ viewBtn.onclick = function() {
 
   window.selectedSavedForecast = forecast;
 
-  alert('Opening Week ' + forecast.week + ' - ' + forecast.year);
+  const preview = document.getElementById('forecastPreview');
+
+preview.style.display = 'block';
+
+preview.replaceChildren();
+
+const title = document.createElement('h3');
+
+title.textContent = 'Weekly Harvest Forecast - Week ' + forecast.week + ' - ' + forecast.year;
+
+preview.appendChild(title);
+
+const dates = document.createElement('p');
+
+dates.textContent = forecast.harvest_from + ' to ' + forecast.harvest_to;
+
+preview.appendChild(dates);
+
+document.getElementById('forecastSaveBtn').disabled = true;
+
+preview.scrollIntoView({ behavior: 'smooth' });
 
 };
 row.appendChild(viewBtn);
