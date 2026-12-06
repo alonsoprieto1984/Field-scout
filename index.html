@@ -4155,7 +4155,51 @@ rows.forEach((row, index) => {
   }
 
 });
+rows.forEach((row, index) => {
 
+  if (row[0] === 'Planting ID') {
+
+    const headerRow = worksheet.getRow(index + 1);
+
+    headerRow.height = 24;
+
+    headerRow.eachCell(cell => {
+
+      cell.font = {
+
+        name:'Calibri',
+
+        bold:true,
+
+        size:11,
+
+        color:{argb:'FF233E2C'}
+
+      };
+
+      cell.fill = {
+
+        type:'pattern',
+
+        pattern:'solid',
+
+        fgColor:{argb:'FFE5EDE3'}
+
+      };
+
+      cell.alignment = {
+
+        horizontal:'center',
+
+        vertical:'middle'
+
+      };
+
+    });
+
+  }
+
+});
 workbook.xlsx.writeBuffer().then(buffer => {
 
   const blob = new Blob([buffer], {
