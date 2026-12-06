@@ -3802,7 +3802,15 @@ preview.scrollIntoView({ behavior: 'smooth' });
 
 };
   row.appendChild(editBtn);
+const deleteBtn = document.createElement('button');
 
+deleteBtn.type = 'button';
+
+deleteBtn.textContent = 'Delete Forecast';
+
+deleteBtn.style.cssText = 'background:#b91c1c;color:white;margin:8px;';
+
+row.appendChild(deleteBtn);
 }
   const viewBtn = document.createElement('button');
 
