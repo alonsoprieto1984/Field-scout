@@ -3809,7 +3809,57 @@ deleteBtn.type = 'button';
 deleteBtn.textContent = 'Delete Forecast';
 
 deleteBtn.style.cssText = 'background:#b91c1c;color:white;margin:8px;';
+deleteBtn.onclick = async function() {
 
+  if (window.fieldScoutRole !== 'admin') return;
+
+  if (!confirm('Permanently delete Week ' + forecast.week + ' - ' + forecast.year + '? This cannot be undone.')) return;
+
+  deleteBtn.disabled = true;
+
+  try {
+
+    const { data, error } = await supabaseClient
+
+      .from('weekly_forecasts')
+
+      .delete()
+
+      .eq('id', forecast.id)
+
+      .select('id')
+
+      .single();
+
+    if (error || !data) {
+
+      alert('Could not delete forecast: ' + (error?.message || 'Record not found.'));
+
+      return;
+
+    }
+
+    alert('Forecast deleted successfully.');
+
+    const preview = document.getElementById('forecastPreview');
+
+    preview.replaceChildren();
+
+    preview.style.display = 'none';
+
+    document.getElementById('forecastHistoryBtn').click();
+
+  } catch (error) {
+
+    alert('Could not delete forecast: ' + error.message);
+
+  } finally {
+
+    deleteBtn.disabled = false;
+
+  }
+
+};
 row.appendChild(deleteBtn);
 }
   const viewBtn = document.createElement('button');
