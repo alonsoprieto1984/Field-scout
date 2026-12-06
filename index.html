@@ -4259,6 +4259,55 @@ rows.forEach((row, index) => {
   }
 
 });
+ let firstDataRow = 0;
+
+let summaryRow = 8;
+
+rows.forEach((row, index) => {
+
+  const rowNumber = index + 1;
+
+  if (row[0] === 'Planting ID') {
+
+    firstDataRow = rowNumber + 1;
+
+  }
+
+  if (row[0] === 'TOTAL' && firstDataRow > 0) {
+
+    const total = Number(row[6] || 0);
+
+    const formula = firstDataRow < rowNumber
+
+      ? 'SUM(G' + firstDataRow + ':G' + (rowNumber - 1) + ')'
+
+      : '0';
+
+    worksheet.getCell('G' + rowNumber).value = {
+
+      formula:formula,
+
+      result:total
+
+    };
+
+    worksheet.getCell('B' + summaryRow).value = {
+
+      formula:'G' + rowNumber,
+
+      result:total
+
+    };
+
+    summaryRow++;
+
+    firstDataRow = 0;
+
+  }
+
+});
+
+workbook.calcProperties.fullCalcOnLoad = true; 
 workbook.xlsx.writeBuffer().then(buffer => {
 
   const blob = new Blob([buffer], {
