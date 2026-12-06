@@ -3615,7 +3615,13 @@ viewBtn.type = 'button';
 viewBtn.textContent = 'View Report';
 
 viewBtn.style.marginLeft = '10px';
+viewBtn.onclick = function() {
 
+  window.selectedSavedForecast = forecast;
+
+  alert('Opening Week ' + forecast.week + ' - ' + forecast.year);
+
+};
 row.appendChild(viewBtn);
   history.appendChild(row);
 
