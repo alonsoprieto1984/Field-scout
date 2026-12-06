@@ -3642,7 +3642,77 @@ const dates = document.createElement('p');
 dates.textContent = forecast.harvest_from + ' to ' + forecast.harvest_to;
 
 preview.appendChild(dates);
+const groups = window.editingForecastData || {};
 
+['arugula', 'spinach', 'cress'].forEach(product => {
+
+  const heading = document.createElement('h3');
+
+  heading.textContent = product.toUpperCase();
+
+  heading.style.cssText = 'background:#315c3b;color:white;padding:10px;';
+
+  preview.appendChild(heading);
+
+  (groups[product] || []).forEach(item => {
+
+    const card = document.createElement('div');
+
+    card.style.cssText = 'border:1px solid #ddd;border-radius:8px;padding:12px;margin-bottom:10px;';
+
+    const info = document.createElement('strong');
+
+    info.textContent = item.lot + ' | ' + item.ranch;
+
+    card.appendChild(info);
+
+    const lbsLabel = document.createElement('label');
+
+    lbsLabel.textContent = 'LB Forecast';
+
+    card.appendChild(lbsLabel);
+
+    const lbs = document.createElement('input');
+
+    lbs.type = 'number';
+
+    lbs.min = '0';
+
+    lbs.step = '1';
+
+    lbs.value = item.lbs || 0;
+
+    lbs.oninput = () => {
+
+      item.lbs = lbs.valueAsNumber;
+
+    };
+
+    card.appendChild(lbs);
+
+    const notesLabel = document.createElement('label');
+
+    notesLabel.textContent = 'Observations';
+
+    card.appendChild(notesLabel);
+
+    const notes = document.createElement('textarea');
+
+    notes.value = item.notes || '';
+
+    notes.oninput = () => {
+
+      item.notes = notes.value;
+
+    };
+
+    card.appendChild(notes);
+
+    preview.appendChild(card);
+
+  });
+
+});
 document.getElementById('forecastSaveBtn').disabled = true;
 
 preview.scrollIntoView({ behavior: 'smooth' });
