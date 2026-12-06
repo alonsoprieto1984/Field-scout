@@ -4068,7 +4068,17 @@ exportBtn.onclick = function() {
   });
 
   const worksheet = XLSX.utils.aoa_to_sheet(rows);
+worksheet['!merges'] = [
 
+  XLSX.utils.decode_range('A1:H1'),
+
+  XLSX.utils.decode_range('A2:H2'),
+
+  XLSX.utils.decode_range('A3:H3'),
+
+  XLSX.utils.decode_range('A7:H7')
+
+];
   worksheet['!cols'] = [
 
     {wch:18}, {wch:25}, {wch:12}, {wch:22},
