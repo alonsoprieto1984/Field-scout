@@ -4200,6 +4200,65 @@ rows.forEach((row, index) => {
   }
 
 });
+  let insideTable = false;
+
+rows.forEach((row, index) => {
+
+  if (row[0] === 'Planting ID') {
+
+    insideTable = true;
+
+  }
+
+  if (!insideTable) return;
+
+  const excelRow = worksheet.getRow(index + 1);
+
+  for (let col = 1; col <= 8; col++) {
+
+    const cell = excelRow.getCell(col);
+
+    const edge = {
+
+      style:'thin',
+
+      color:{argb:'FFD0D9D0'}
+
+    };
+
+    cell.border = {
+
+      top:edge,
+
+      left:edge,
+
+      bottom:edge,
+
+      right:edge
+
+    };
+
+    cell.alignment = {
+
+      horizontal:col === 8 && row[0] !== 'Planting ID'
+
+        ? 'left' : 'center',
+
+      vertical:'middle',
+
+      wrapText:true
+
+    };
+
+  }
+
+  if (row[0] === 'TOTAL') {
+
+    insideTable = false;
+
+  }
+
+});
 workbook.xlsx.writeBuffer().then(buffer => {
 
   const blob = new Blob([buffer], {
