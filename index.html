@@ -3977,8 +3977,17 @@ totalRow.insertCell();
   container.appendChild(table);
 
   preview.appendChild(container);
-
 });
+  const exportBtn = document.createElement('button');
+
+exportBtn.type = 'button';
+
+exportBtn.textContent = 'Export to Excel';
+
+exportBtn.style.cssText = 'width:100%;margin-top:20px;';
+
+preview.appendChild(exportBtn);
+
 document.getElementById('forecastSaveBtn').disabled = true;
 
 preview.scrollIntoView({ behavior: 'smooth' });
