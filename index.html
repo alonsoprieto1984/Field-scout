@@ -3608,7 +3608,20 @@ data.forEach(forecast => {
   row.style.cssText = 'padding:12px; margin-bottom:10px; border:1px solid #ddd; border-radius:8px;';
 
   row.textContent = 'Week ' + forecast.week + ' - ' + forecast.year + ' | ' + forecast.region;
-const viewBtn = document.createElement('button');
+if (window.fieldScoutRole === 'admin') {
+
+  const editBtn = document.createElement('button');
+
+  editBtn.type = 'button';
+
+  editBtn.textContent = 'Edit Forecast';
+
+  editBtn.style.margin = '8px';
+
+  row.appendChild(editBtn);
+
+}
+  const viewBtn = document.createElement('button');
 
 viewBtn.type = 'button';
 
