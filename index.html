@@ -4308,7 +4308,54 @@ rows.forEach((row, index) => {
 });
 
 workbook.calcProperties.fullCalcOnLoad = true; 
-workbook.xlsx.writeBuffer().then(buffer => {
+rows.forEach((row, index) => {
+
+  if (row[0] === 'TOTAL') {
+
+    const totalRow = worksheet.getRow(index + 1);
+
+    totalRow.height = 24;
+
+    for (let col = 1; col <= 8; col++) {
+
+      const cell = totalRow.getCell(col);
+
+      cell.font = {
+
+        name:'Calibri',
+
+        bold:true,
+
+        size:12,
+
+        color:{argb:'FF233E2C'}
+
+      };
+
+      cell.fill = {
+
+        type:'pattern',
+
+        pattern:'solid',
+
+        fgColor:{argb:'FFDCE8D8'}
+
+      };
+
+    }
+
+  }
+
+});
+
+worksheet.getColumn(7).numFmt = '#,##0';
+
+for (let r = 8; r <= 10; r++) {
+
+  worksheet.getCell('B' + r).numFmt = '#,##0';
+
+}
+  workbook.xlsx.writeBuffer().then(buffer => {
 
   const blob = new Blob([buffer], {
 
