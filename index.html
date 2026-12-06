@@ -3625,7 +3625,27 @@ editBtn.onclick = function() {
 
   window.editingForecastData = JSON.parse(JSON.stringify(forecast.forecast_data));
 
-  alert('Editing Week ' + forecast.week + ' - ' + forecast.year);
+  const preview = document.getElementById('forecastPreview');
+
+preview.style.display = 'block';
+
+preview.replaceChildren();
+
+const title = document.createElement('h3');
+
+title.textContent = 'Edit Forecast - Week ' + forecast.week + ' - ' + forecast.year;
+
+preview.appendChild(title);
+
+const dates = document.createElement('p');
+
+dates.textContent = forecast.harvest_from + ' to ' + forecast.harvest_to;
+
+preview.appendChild(dates);
+
+document.getElementById('forecastSaveBtn').disabled = true;
+
+preview.scrollIntoView({ behavior: 'smooth' });
 
 };
   row.appendChild(editBtn);
