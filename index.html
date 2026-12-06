@@ -3636,7 +3636,53 @@ const dates = document.createElement('p');
 dates.textContent = forecast.harvest_from + ' to ' + forecast.harvest_to;
 
 preview.appendChild(dates);
+const groups = forecast.forecast_data || {};
 
+['arugula', 'spinach', 'cress'].forEach(product => {
+
+  const heading = document.createElement('h3');
+
+  heading.textContent = product.toUpperCase();
+
+  heading.style.cssText = 'background:#315c3b;color:white;padding:10px;';
+
+  preview.appendChild(heading);
+
+  const container = document.createElement('div');
+
+  container.style.overflowX = 'auto';
+
+  const table = document.createElement('table');
+
+  table.style.cssText = 'width:100%;min-width:850px;border-collapse:collapse;';
+
+  table.innerHTML = '<thead><tr><th>Planting ID</th><th>Ranch</th><th>Acres</th><th>Projected Harvest</th><th>Variety</th><th>Size (in)</th><th>LB Forecast</th><th>Observations</th></tr></thead><tbody></tbody>';
+
+  const tbody = table.querySelector('tbody');
+
+  const items = groups[product] || [];
+
+  items.forEach(item => {
+
+    const tr = tbody.insertRow();
+
+    [item.lot, item.ranch, item.acres, item.harvest,
+
+     item.variety, item.size, Number(item.lbs || 0).toLocaleString('en-US'),
+
+     item.notes].forEach(value => {
+
+      tr.insertCell().textContent = value ?? '';
+
+    });
+
+  });
+
+  container.appendChild(table);
+
+  preview.appendChild(container);
+
+});
 document.getElementById('forecastSaveBtn').disabled = true;
 
 preview.scrollIntoView({ behavior: 'smooth' });
