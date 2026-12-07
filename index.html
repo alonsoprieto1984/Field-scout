@@ -3074,7 +3074,7 @@ menuNav.appendChild(menuButton);
 
     .from('plantings')
 
-    .select('id,ref,product,ranch,lot,acres,variety,harvest_date,status,scouts(size_inches,scout_date,created_at)')
+    .select('id,ref,product,ranch,lot,acres,variety,harvest_date,status,scouts(size_inches,scout_date,created_at,observations)')
 
     .gte('harvest_date', from)
 
