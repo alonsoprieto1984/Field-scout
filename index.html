@@ -2957,7 +2957,59 @@ if (window.fieldScoutRole === 'admin' &&
   editBtn.type = 'button';
 
   editBtn.textContent = 'Edit';
+editBtn.onclick = () => {
 
+  if (window.fieldScoutRole !== 'admin' ||
+
+      load.source_harvest_id !== null ||
+
+      loadForm.dataset.saving === '1') return;
+
+  loadForm.reset();
+
+  editingLoadId = load.id;
+
+  const fields = [
+
+    'harvest_date', 'po_number', 'commodity',
+
+    'planting_source', 'ranch', 'lot',
+
+    'acres', 'pallets', 'pounds'
+
+  ];
+
+  fields.forEach(name => {
+
+    loadForm.elements.namedItem(name).value =
+
+      load[name] ?? '';
+
+  });
+
+  if (load.commodity === 'Espinaca') {
+
+    loadForm.elements.namedItem('commodity').value = 'Spinach';
+
+  }
+
+  loadForm.elements.namedItem('second_crop').checked =
+
+    load.second_crop === true;
+
+  document.getElementById('otherCompanyName').value =
+
+    load.company_name ?? '';
+
+  loadSourceSelect.onchange();
+
+  loadForm.classList.remove('hidden');
+
+  addLoadBtn.style.display = 'none';
+
+  loadForm.scrollIntoView({ behavior: 'smooth' });
+
+};
   actionCell.appendChild(editBtn);
 
 }
