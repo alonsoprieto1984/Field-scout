@@ -3020,7 +3020,59 @@ deleteBtn.textContent = 'Delete';
 deleteBtn.className = 'danger';
 
 deleteBtn.style.marginLeft = '6px';
+deleteBtn.onclick = async () => {
 
+  if (window.fieldScoutRole !== 'admin' ||
+
+      load.source_harvest_id !== null ||
+
+      loadForm.dataset.saving === '1') return;
+
+  if (!confirm('Delete load PO ' + load.po_number +
+
+      '? This cannot be undone.')) return;
+
+  deleteBtn.disabled = true;
+
+  try {
+
+    const { data, error } = await supabaseClient
+
+      .from('loads')
+
+      .delete()
+
+      .eq('id', load.id)
+
+      .is('source_harvest_id', null)
+
+      .select('id')
+
+      .single();
+
+    if (error) throw error;
+
+    if (editingLoadId === load.id) {
+
+      cancelLoadBtn.click();
+
+    }
+
+    alert('Load deleted successfully!');
+
+    await loadLoads();
+
+  } catch (error) {
+
+    alert('Could not delete Load: ' + error.message);
+
+  } finally {
+
+    deleteBtn.disabled = false;
+
+  }
+
+};
 actionCell.appendChild(deleteBtn);
 }
 
