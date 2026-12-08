@@ -2786,7 +2786,15 @@ company_name: f.get('planting_source') === 'Other'
 
     if (error) throw error;
 
-    alert('Load saved successfully!');
+    alert(editingLoadId !== null
+
+  ? 'Load updated successfully!'
+
+  : 'Load saved successfully!');
+
+editingLoadId = null;
+
+await loadLoads();
 
     loadForm.reset();
 
