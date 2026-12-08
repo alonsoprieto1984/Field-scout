@@ -432,7 +432,7 @@
           <th>Commodity</th>
 
           <th>Source</th>
-
+          <th>Crop Type</th>
           <th>Ranch</th>
 
           <th>Lot</th>
@@ -2896,7 +2896,7 @@ load.planting_source === 'Other' && load.company_name
   ? 'Other — ' + load.company_name
 
   : load.planting_source,
-
+load.second_crop ? 'Second Crop' : 'First Crop',
       load.ranch,
 
       load.lot,
