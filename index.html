@@ -2944,7 +2944,25 @@ load.second_crop ? 'Second Crop' : 'First Crop',
       row.appendChild(cell);
 
     });
+const actionCell = document.createElement('td');
 
+actionCell.style.padding = '10px';
+
+if (window.fieldScoutRole === 'admin' &&
+
+    load.source_harvest_id === null) {
+
+  const editBtn = document.createElement('button');
+
+  editBtn.type = 'button';
+
+  editBtn.textContent = 'Edit';
+
+  actionCell.appendChild(editBtn);
+
+}
+
+row.appendChild(actionCell);
     body.appendChild(row);
 
   });
