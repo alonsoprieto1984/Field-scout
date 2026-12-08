@@ -442,7 +442,7 @@
           <th>Pallets</th>
 
           <th>Pounds</th>
-
+          <th>Actions</th>
         </tr>
 
       </thead>
@@ -2695,11 +2695,11 @@ const addLoadBtn = document.getElementById('addLoadBtn');
 const loadForm = document.getElementById('loadForm');
 
 const cancelLoadBtn = document.getElementById('cancelLoadBtn');
-
+let editingLoadId = null;
 addLoadBtn.onclick = () => {
 
   if (window.fieldScoutRole !== 'admin') return;
-
+editingLoadId = null;
   loadForm.reset();
 
   loadForm.classList.remove('hidden');
@@ -2709,7 +2709,7 @@ addLoadBtn.onclick = () => {
 };
 
 cancelLoadBtn.onclick = () => {
-
+editingLoadId = null;
   loadForm.reset();
 
   loadForm.classList.add('hidden');
@@ -2764,7 +2764,21 @@ company_name: f.get('planting_source') === 'Other'
 
   try {
 
-    const { error } = await supabaseClient
+    const { data, error } = editingLoadId !== null
+
+  ? await supabaseClient
+
+      .from('loads')
+
+      .update(load)
+
+      .eq('id', editingLoadId)
+
+      .select('id')
+
+      .single()
+
+  : await supabaseClient
 
       .from('loads')
 
