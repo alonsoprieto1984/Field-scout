@@ -2736,6 +2736,7 @@ cancelLoadBtn.onclick = () => {
     commodity: f.get('commodity'),
 
     planting_source: f.get('planting_source'),
+    second_crop: f.has('second_crop'),
 company_name: f.get('planting_source') === 'Other'
 
   ? document.getElementById('otherCompanyName').value.trim()
