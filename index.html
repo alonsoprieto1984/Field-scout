@@ -1065,7 +1065,22 @@ renderPlants = function() {
 
     const planting = db.plants.find(p => p.ref === ref);
     name.textContent = name.textContent.replace('Espinaca', 'Spinach');
-const selectedState = document.getElementById('filterState').value;
+if (planting?.status === 'Closed' &&
+
+    !document.getElementById('search').value.trim() &&
+
+    !document.getElementById('filterStatus').value &&
+
+    !document.getElementById('filterProduct').value &&
+
+    !document.getElementById('filterState').value) {
+
+  card.remove();
+
+  return;
+
+}
+    const selectedState = document.getElementById('filterState').value;
 
 if (selectedState && planting?.state !== selectedState) {
 
