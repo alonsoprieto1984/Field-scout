@@ -1069,11 +1069,7 @@ if (planting?.status === 'Closed' &&
 
     !document.getElementById('search').value.trim() &&
 
-    !document.getElementById('filterStatus').value &&
-
-    !document.getElementById('filterProduct').value &&
-
-    !document.getElementById('filterState').value) {
+    document.getElementById('filterStatus').value !== 'Closed') {
 
   card.remove();
 
