@@ -3196,7 +3196,15 @@ contractsButton.style.padding = '12px 24px';
 contractsButton.onclick = () => {
 
   menuOptions.style.display = 'none';
+document.getElementById('contractWeekEnding').value = '';
 
+document.getElementById('contractArugula').value = '';
+
+document.getElementById('contractSpinach').value = '';
+
+document.getElementById('contractCress').value = '';
+
+document.getElementById('weeklyContractSummary').innerHTML = '';
   go('weeklyContractsPage');
 
 };
