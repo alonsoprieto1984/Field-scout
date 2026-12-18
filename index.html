@@ -1676,6 +1676,43 @@ function harvestTiming(p) {
 showReports=function(){
 
   let allPlants=db.plants,rf0=window.reportFilters||{from:'',to:'',product:''};db.plants=allPlants.filter(p=>(!rf0.product||p.product===rf0.product)&&(!rf0.from&&!rf0.to||harvestsOf(p).some(h=>(!rf0.from||h.date>=rf0.from)&&(!rf0.to||h.date<=rf0.to))));
+ const productOrder = {
+
+  'Arúgula': 1,
+
+  'Arugula': 1,
+
+  'Espinaca': 2,
+
+  'Spinach': 2,
+
+  'Cress': 3
+
+};
+
+const reportDate = p => harvestsOf(p)
+
+  .map(h => h.date)
+
+  .filter(d => d &&
+
+    (!rf0.from || d >= rf0.from) &&
+
+    (!rf0.to || d <= rf0.to))
+
+  .sort()[0] || '9999-12-31';
+
+db.plants.sort((a, b) =>
+
+  (productOrder[a.product] || 99) -
+
+  (productOrder[b.product] || 99) ||
+
+  reportDate(a).localeCompare(reportDate(b)) ||
+
+  String(a.ref).localeCompare(String(b.ref))
+
+);
   reportsOriginal();
   db.plants=allPlants;
   
