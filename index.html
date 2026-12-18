@@ -3605,7 +3605,7 @@ const menuButton = document.createElement('button');
 
 menuButton.type = 'button';
 
-menuButton.textContent = '☰ Menu';
+menuButton.textContent = '⌂ Home';
 
 menuButton.style.background = '#173f29';
 
@@ -3615,11 +3615,23 @@ menuButton.style.padding = '15px';
 
 menuButton.onclick = () => {
 
-  const isOpen = menuOptions.style.display !== 'none';
-
-  menuOptions.style.display = isOpen ? 'none' : 'grid';
+  go('home');
 
 };
+
+const homeNavStyle = document.createElement('style');
+
+homeNavStyle.textContent = `
+
+  body:has(#home:not(.hidden)) #appNav {
+
+    display: none !important;
+
+  }
+
+`;
+
+document.head.appendChild(homeNavStyle);
 
 menuOptions.querySelectorAll('button').forEach(button => {
 
