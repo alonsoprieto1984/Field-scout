@@ -1617,7 +1617,75 @@ go = function(id) {
   goBeforeMyWeek(id);
 
 };
-  
+  const oldOpenPlant = openPlant;
+
+openPlant = function(id) {
+
+  oldOpenPlant(id);
+
+  document.querySelector('#detail > .back').style.display = '';
+
+  let p = db.plants.find(x => x.id === id);
+
+  if (!p) return;
+
+  let actions = detailBody.querySelector('.actions');
+
+  if (!actions) return;
+
+  let c = document.createElement('div');
+
+  c.className = 'card';
+
+  c.innerHTML = `
+
+    <div class="item">
+
+      <div>
+
+        <b>Weekly Scouting</b>
+
+        <div style="margin-top:6px;color:var(--brand);font-size:13px;font-weight:650">
+
+          Scouts This Week: ${scoutsThisWeek(p)} of 2
+
+        </div>
+
+      </div>
+
+      <button class="${trackingOn(p)?'danger':'secondary'}" onclick="toggleWeekly('${p.id}')">
+
+        ${trackingOn(p)?'Pause Scouting':'Start Tracking'}
+
+      </button>
+
+    </div>
+
+  `;
+
+  actions.parentNode.insertBefore(c, actions);
+
+};
+
+function toggleWeekly(id) {
+
+  let p = db.plants.find(x => x.id === id);
+
+  if (!p) return;
+
+  p.weeklyScouting = !trackingOn(p);
+
+  save();
+
+  openPlant(id);
+
+}
+
+let fix = document.createElement('style');
+
+fix.textContent = '.btnlink{background:var(--brand)!important;color:white!important}.btnlink.secondary{background:var(--brand2)!important;color:var(--brand)!important}';
+
+document.head.appendChild(fix);
 
 toggleWeekly = async function(id) {
 
