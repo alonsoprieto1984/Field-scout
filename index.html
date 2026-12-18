@@ -1631,7 +1631,123 @@ openPlant = function(id) {
   });
 
 };
-  function showReports(){let ps=db.plants||[],acres=ps.reduce((n,p)=>n+(+p.acres||0),0),done=ps.filter(p=>harvestsOf(p).length),expectedTotal=done.reduce((n,p)=>n+expected(p),0),actualTotal=done.reduce((n,p)=>n+harvestTotals(p).pounds,0),harvestAcres=done.reduce((n,p)=>n+(+p.acres||0),0),avg=harvestAcres?actualTotal/harvestAcres:0;document.querySelector('#detail > .back').style.display='none';detailBody.innerHTML=`<button class="back" onclick="go('home')">← Home</button><h2 class="bigtitle">Reports</h2><div class="card"><div class="row"><div><b>Total Plantings</b><div>${ps.length}</div></div><div><b>Total Acres</b><div>${acres.toFixed(1)}</div></div><div><b>Harvested Plantings</b><div>${done.length}</div></div><div><b>Average Yield</b><div>${avg.toFixed(0)} lb/acre</div></div><div><b>Expected Pounds</b><div>${expectedTotal.toLocaleString()}</div></div><div><b>Harvested Pounds</b><div>${actualTotal.toLocaleString()}</div></div></div><h2>Results by Planting</h2>${done.length?done.map(p=>{let t=harvestTotals(p),e=expected(p),pct=e?t.pounds/e*100:0;return `<div class="card item" onclick="openPlant('${p.id}')"><div><b>${esc(p.ref||'No Ref')} · ${esc(p.product||'')}</b><div class="muted">${esc(p.ranch||'')} / ${esc(p.lot||'')}</div><div>${t.pounds.toLocaleString()} lb · ${(+p.acres||0).toLocaleString()} acres · ${pct.toFixed(1)}% of Expected</div></div></div>`}).join(''):`<div class="card muted">No harvests recorded yet.</div>`}`;go('detail')}
+  function showReports() {
+
+  const rf = window.reportFilters || {};
+
+  const done = (db.plants || []).map(p => {
+
+    const records = harvestsOf(p).filter(h =>
+
+      (!rf.from || h.date >= rf.from) &&
+
+      (!rf.to || h.date <= rf.to)
+
+    );
+
+    return {
+
+      p,
+
+      records,
+
+      pounds: records.reduce((n, h) =>
+
+        n + (Number(h.pounds) || 0), 0)
+
+    };
+
+  }).filter(x => x.records.length > 0);
+
+  const harvested = done.filter(x => x.pounds > 0);
+
+  const totalAcres = done.reduce((n, x) =>
+
+    n + (Number(x.p.acres) || 0), 0);
+
+  const harvestAcres = harvested.reduce((n, x) =>
+
+    n + (Number(x.p.acres) || 0), 0);
+
+  const expectedTotal = done.reduce((n, x) =>
+
+    n + expected(x.p), 0);
+
+  const actualTotal = done.reduce((n, x) =>
+
+    n + x.pounds, 0);
+
+  const avg = harvestAcres
+
+    ? actualTotal / harvestAcres : 0;
+
+  document.querySelector('#detail > .back').style.display = 'none';
+
+  detailBody.innerHTML = `
+
+    <button class="back" onclick="go('home')">← Home</button>
+
+    <h2 class="bigtitle">Reports</h2>
+
+    <div class="card">
+
+      <div class="row">
+
+        <div><b>Total Plantings</b><div>${done.length}</div></div>
+
+        <div><b>Total Acres</b><div>${totalAcres.toFixed(2)}</div></div>
+
+        <div><b>Harvested Plantings</b><div>${harvested.length}</div></div>
+
+        <div><b>Harvested Acres</b><div>${harvestAcres.toFixed(2)}</div></div>
+
+        <div><b>Zero-lb Plantings</b><div>${done.length - harvested.length}</div></div>
+
+        <div><b>Average Yield</b><div>${avg.toFixed(0)} lb/acre</div></div>
+
+        <div><b>Expected Pounds</b><div>${expectedTotal.toLocaleString()}</div></div>
+
+        <div><b>Harvested Pounds</b><div>${actualTotal.toLocaleString()}</div></div>
+
+      </div>
+
+    </div>
+
+    <h2>Results by Planting</h2>
+
+    ${done.length ? done.map(x => {
+
+      const p = x.p;
+
+      const e = expected(p);
+
+      const pct = e ? x.pounds / e * 100 : 0;
+
+      return `
+
+        <div class="card item" onclick="openPlant('${p.id}')">
+
+          <div>
+
+            <b>${esc(p.ref || 'No Ref')} · ${esc(p.product || '')}</b>
+
+            <div class="muted">${esc(p.ranch || '')} / ${esc(p.lot || '')}</div>
+
+            <div>${x.pounds.toLocaleString()} lb · ${Number(p.acres) || 0} acres · ${pct.toFixed(1)}% of Expected</div>
+
+          </div>
+
+        </div>
+
+      `;
+
+    }).join('') : '<div class="card muted">No harvests recorded yet.</div>'}
+
+  `;
+
+  go('detail');
+
+}
   let nav=document.querySelector('.tabs div');if(nav){nav.style.gridTemplateColumns='repeat(4,1fr)';let rb=document.createElement('button');rb.textContent='Reports';rb.onclick=showReports;nav.appendChild(rb)}document.querySelector('header small').textContent='Planting & Crop Tracking · v2.7';
   const loadsNavButton = document.createElement('button');
 
