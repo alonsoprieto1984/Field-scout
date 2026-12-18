@@ -1419,7 +1419,17 @@ const renderHomeEnglish = renderHome;
 renderHome = function() {
 
   renderHomeEnglish();
+const isViewer = window.fieldScoutRole === 'viewer';
 
+document.querySelectorAll(
+
+  '#home > h2, #home > .metrics, #weeklyPending, #upcoming'
+
+).forEach(element => {
+
+  element.style.display = isViewer ? 'none' : '';
+
+});
   document.querySelectorAll('#home .plant strong').forEach(name => {
 
     name.textContent = name.textContent.replace('Espinaca', 'Spinach');
