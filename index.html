@@ -3094,6 +3094,31 @@ if (product) {
   }
 
 }
+  const source = document.getElementById('loadSourceFilter').value;
+
+const crop = document.getElementById('loadCropFilter').value;
+
+if (source &&
+
+    String(load.planting_source || '').trim().toLowerCase() !==
+
+    source.toLowerCase()) {
+
+  return false;
+
+}
+
+if (crop === 'first' && load.second_crop) {
+
+  return false;
+
+}
+
+if (crop === 'second' && !load.second_crop) {
+
+  return false;
+
+}
   return (!from || date >= from) &&
 
          (!to || date <= to);
